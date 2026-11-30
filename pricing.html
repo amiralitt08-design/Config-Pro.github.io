@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Config Pro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef3f1;--ink:#10231f;--mute:#5b6f6a;--card:#fff;--line:#d3dedb;--teal:#0f5c54;--gold:#f2b632;--on-teal:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1917;--ink:#e8f1ee;--mute:#93a9a3;--card:#142623;--line:#244039;--teal:#2bb3a3;--on-teal:#06201c}}
+:root[data-theme="dark"]{--bg:#0d1917;--ink:#e8f1ee;--mute:#93a9a3;--card:#142623;--line:#244039;--teal:#2bb3a3;--on-teal:#06201c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
+main{max-width:980px;margin:0 auto;padding:40px 18px 90px}
+h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:800;margin:0 0 8px;line-height:1.3}
+.sub{color:var(--mute);margin:0 0 12px;max-width:50ch}
+section.blk{margin-top:44px}
+h2{font-size:1.4rem;margin:0 0 4px}
+.desc{color:var(--mute);margin:0 0 16px;font-size:.95rem}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{font:inherit;border:0;background:none;color:var(--mute);padding:8px 18px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);color:var(--on-teal);font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px}
+.item:hover{border-color:var(--teal)}
+.gb{font-size:1.9rem;font-weight:800;line-height:1.2}
+.gb small{font-size:.9rem;font-weight:400;color:var(--mute);margin-inline-start:4px}
+.pr{color:var(--teal);font-weight:800;font-size:1.1rem}
+.dy{color:var(--mute);font-size:.85rem}
+.pro .item{border-width:2px;border-color:var(--teal)}
+.pro .gb{font-size:1.5rem}
+.vip{border-radius:12px 12px 12px 3px}
+.cta{margin-top:44px;background:var(--teal);color:var(--on-teal);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta p{margin:0;font-weight:600}
+.cta a{background:var(--gold);color:#3a2a00;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:10px}
+.item{font:inherit;text-align:right;cursor:pointer;width:100%}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px;width:min(340px,90vw);font-family:inherit}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{margin:0 0 4px;font-size:1.1rem}
+dialog p{margin:0 0 16px;color:var(--mute);font-size:.9rem}
+.go{display:block;text-align:center;text-decoration:none;font-weight:600;padding:12px;border-radius:10px;margin-top:8px;border:2px solid var(--teal);color:var(--teal)}
+.go.tg{background:var(--teal);color:var(--on-teal)}
+.x{background:none;border:0;color:var(--mute);font:inherit;margin-top:10px;cursor:pointer;width:100%}
+.cta .row{display:flex;gap:8px;flex-wrap:wrap}
+.ch{display:flex;gap:6px;margin-top:10px}
+.gift{margin:16px 0 0;background:var(--gold);color:#3a2a00;font-weight:800;border-radius:14px 14px 3px 14px;padding:16px 20px;text-align:center}
+.trust{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:44px}
+.trust div{border-inline-start:4px solid var(--gold);padding:2px 12px}
+.trust b{display:block}
+.trust span{color:var(--mute);font-size:.9rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mute);font-size:.95rem}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--on-teal);font-weight:800;margin-bottom:6px}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:.9rem}
+.hours{text-align:center;color:var(--mute);margin:18px 0 0}
+.apps h4{margin:14px 0 8px}
+.item{position:relative}
+.bs{position:absolute;top:-10px;inset-inline-start:12px;background:var(--gold);color:#3a2a00;font-size:.75rem;font-weight:800;padding:1px 10px;border-radius:6px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
+.steps div{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps b,.box b{display:block}
+.steps span,.box>span:not(.ch){display:block;color:var(--mute);font-size:.9rem}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;background:var(--teal);color:var(--on-teal);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:5}
+.apps a{display:inline-block;margin:0 0 8px;margin-inline-end:8px;padding:6px 14px;border:1.5px solid var(--teal);border-radius:8px;color:var(--teal);text-decoration:none;font-weight:600;font-size:.9rem}
+.ch a{flex:1;text-align:center;text-decoration:none;font-size:.85rem;font-weight:600;padding:6px 0;border-radius:8px;border:1.5px solid var(--teal);color:var(--teal)}
+.ch a:first-child{background:var(--teal);color:var(--on-teal)}
+.cta .row a+a{background:transparent;color:var(--on-teal);border:2px solid var(--on-teal)}
+</style>
+</head>
+<body>
+<main>
+<h1 dir="ltr" style="text-align:right">Config Pro</h1>
+<p class="sub">برای خرید، زیر پلن مورد نظرت تلگرام یا روبیکا رو بزن.</p>
+<div class="gift">🎁 خرید ۳۹۹ هزار تومان به بالا، ۱۰ گیگ کانفیگ هدیه دارد</div>
+
+<section class="blk">
+ <h2>کانفیگ معمولی اندروید</h2>
+ <p class="desc">حجمی، مناسب استفاده‌ی سبک و روزمره.</p>
+ <div class="grid" id="basic"></div>
+</section>
+
+<section class="blk">
+ <h2>پک ویژه با سرعت ویژه</h2>
+ <p class="desc">مناسب اندروید و iOS. مدت اشتراک رو انتخاب کن.</p>
+ <div class="seg" id="seg"></div>
+ <div class="grid" id="special"></div>
+</section>
+
+<section class="blk pro">
+ <h2>پک نامحدود پرو مکس</h2>
+ <p class="desc">بدون محدودیت حجم.</p>
+ <div class="grid" id="pro"></div>
+</section>
+
+<section class="blk">
+ <h2>مراحل خرید</h2>
+ <div class="steps">
+  <div><i>۱</i><b>انتخاب پلن</b><span>پلن مورد نظرت رو انتخاب کن و تلگرام یا روبیکا رو بزن.</span></div>
+  <div><i>۲</i><b>پرداخت کارت به کارت</b><span>شماره کارت رو برات می‌فرستیم و رسید رو ارسال می‌کنی.</span></div>
+  <div><i>۳</i><b>دریافت کانفیگ</b><span>کانفیگ رو می‌گیری و توی برنامه وارد می‌کنی.</span></div>
+ </div>
+ </section>
+
+<div class="trust">
+ <div><b>تحویل در چند دقیقه</b><span>بعد از پرداخت، کانفیگ سریع برات ارسال می‌شه.</span></div>
+ <div><b>پشتیبانی ۱۰ صبح تا ۸ شب</b><span>هر مشکلی داشتی تو تلگرام یا روبیکا پیام بده.</span></div>
+ <div><b>تعویض در صورت قطعی</b><span>اگه کانفیگ وصل نشد، بررسی و تعویض می‌کنیم.</span></div>
+</div>
+
+<section class="blk">
+ <h2>سؤالات متداول</h2>
+ <details open><summary>با چه برنامه‌ای وصل بشم؟</summary><div class="apps"><p>بعد از خرید، کانفیگ رو توی یکی از این برنامه‌ها وارد کن:</p>
+<h4>اندروید - Android</h4>
+<a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases" target="_blank" rel="noopener">Clash</a><a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">V2rayNG</a><a href="https://play.google.com/store/apps/details?id=com.napsternetlabs.napsternetv" target="_blank" rel="noopener">NPV Tunnel</a>
+<h4>آیفون - iOS</h4>
+<a href="https://apps.apple.com/app/id1533873488" target="_blank" rel="noopener">Fair</a><a href="https://apps.apple.com/app/id6451272673" target="_blank" rel="noopener">Sing-box</a></div></details>
+ <details><summary>فرق معمولی و ویژه چیه؟</summary><p>کانفیگ معمولی مخصوص اندرویده. پک ویژه سرعت بالاتری داره و روی اندروید و iOS کار می‌کنه.</p></details>
+ <details><summary>پک نامحدود پرو مکس یعنی چی؟</summary><p>حجم نداره و فقط مدت زمان داره (۳۰ تا ۱۲۰ روز).</p></details>
+ <details><summary>اگه وصل نشد چی کار کنم؟</summary><p>همون موقع پیام بده تا مشکل بررسی بشه و در صورت نیاز کانفیگ تعویض بشه.</p></details>
+</section>
+
+<section class="blk">
+ <h2>تمدید و همکاری</h2>
+ <div class="two">
+  <div class="box"><b>تمدید اشتراک</b><span>برای تمدید اشتراک قبلی، توی پیوی پیام بده. مشتری‌های قبلی تخفیف تمدید دارن.</span><span class="ch"><a id="rtg" target="_blank" rel="noopener">تلگرام</a><a href="https://rubika.ir/Alirezat0p" target="_blank" rel="noopener">روبیکا</a></span></div>
+  <div class="box"><b>همکاری در فروش</b><span>می‌خواهی نماینده بشی؟ توی پیوی پیام بده.</span><span class="ch"><a id="ptg" target="_blank" rel="noopener">تلگرام</a><a href="https://rubika.ir/Alirezat0p" target="_blank" rel="noopener">روبیکا</a></span></div>
+ </div>
+</section>
+
+<div class="cta">
+ <p>بیشتر از ۲۰۰ گیگ نیاز داری؟ هر گیگ ۳ هزار تومان. پیام بده.</p>
+ <span class="row"><a href="https://t.me/Alirezat0p" target="_blank" rel="noopener">تلگرام</a><a href="https://rubika.ir/Alirezat0p" target="_blank" rel="noopener">روبیکا</a></span>
+</div>
+<p class="hours">🕙 ساعت پاسخگویی: ۱۰ صبح تا ۸ شب</p>
+</main>
+<a class="fab" id="fab" target="_blank" rel="noopener">پیام در تلگرام</a>
+
+<dialog id="dlg">
+ <h3 id="dt"></h3>
+ <p>برای خرید این پلن از یکی از راه‌ها پیام بده:</p>
+ <a class="go tg" id="gtg" target="_blank" rel="noopener">تلگرام</a>
+ <a class="go" id="grb" target="_blank" rel="noopener">روبیکا</a>
+ <button class="x" id="gx">بستن</button>
+</dialog>
+
+<script>
+var TG="https://t.me/Alirezat0p";
+var RB="https://rubika.ir/Alirezat0p";
+var fa=function(n){return n.toLocaleString("fa-IR")};
+// قیمت‌ها به هزار تومان
+function money(t){return t>=1000?fa(t/1000)+" میلیون تومان":fa(t)+" هزار تومان"}
+function card(gb,price,days,cls,sec){
+ var lbl=(gb?fa(gb)+' گیگ':fa(days)+' روزه نامحدود')+(gb&&days?' - '+fa(days)+' روزه':'')+' - '+money(price);
+ var best=(sec=="معمولی"&&gb==100)||(sec=="پک ویژه"&&gb==50)||(sec=="پرو مکس"&&days==30);
+ return '<div class="item '+(cls||'')+'">'+(best?'<span class="bs">پرفروش</span>':'')+
+ '<span class="gb">'+(gb?fa(gb)+'<small>گیگ</small>':fa(days)+'<small>روزه</small>')+'</span>'+
+ '<span class="pr">'+money(price)+'</span>'+
+ (gb&&days?'<span class="dy">'+fa(days)+' روزه</span>':'')+'<span class="ch"><a href="'+TG+'?text='+encodeURIComponent('سلام، پلن '+sec+' '+lbl+' رو می‌خوام')+'" target="_blank" rel="noopener">تلگرام</a><a href="'+RB+'" target="_blank" rel="noopener">روبیکا</a></span></div>';
+}
+var basic=[[10,80],[20,160],[30,180],[40,210],[50,300],[100,400],[150,700],[200,1000]];
+var special=[
+ {l:"۱ ماهه",d:30,p:[[10,140],[20,220],[30,360],[50,440],[100,850],[200,2000]]},
+ {l:"۲ ماهه",d:60,p:[[10,180],[20,260],[30,400],[50,480],[100,890],[200,2100]]},
+ {l:"۳ ماهه",d:90,p:[[10,200],[20,280],[30,420],[50,500],[100,920],[200,2200]]},
+ {l:"۴ ماهه",d:120,p:[[10,240],[20,300],[30,440],[50,520],[100,930],[200,2300]]}
+];
+var pro=[[30,400],[60,600],[90,800],[120,1000]];
+var cur=0;
+document.getElementById("basic").innerHTML=basic.map(function(x){return card(x[0],x[1],0,"","معمولی")}).join("");
+document.getElementById("pro").innerHTML=pro.map(function(x){return card(0,x[1],x[0],"vip","پرو مکس")}).join("");
+function renderSpecial(){
+ var s=special[cur];
+ document.getElementById("seg").innerHTML=special.map(function(x,i){
+  return '<button aria-pressed="'+(i==cur)+'" data-i="'+i+'">'+x.l+'</button>'}).join("");
+ document.getElementById("special").innerHTML=s.p.map(function(x){return card(x[0],x[1],s.d,"","پک ویژه")}).join("");
+}
+document.getElementById("seg").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;renderSpecial();
+});
+renderSpecial();
+document.querySelector(".cta .row a").href=TG+"?text="+encodeURIComponent("سلام، می‌خوام بیشتر از ۲۰۰ گیگ بخرم");
+var P=function(t){return TG+"?text="+encodeURIComponent(t)};
+document.getElementById("fab").href=P("سلام، می‌خوام کانفیگ بخرم");
+document.getElementById("rtg").href=P("سلام، می‌خوام اشتراکم رو تمدید کنم");
+document.getElementById("ptg").href=P("سلام، می‌خوام در فروش همکاری کنم");
+</script>
+</body>
+</html>
